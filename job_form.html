@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- HTML5 Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Job Referral Form - Submit your job application and referral details online">
+    <meta name="keywords" content="job referral, job application, employment, career, online form">
+    <meta name="author" content="Career Connect Platform">
+    <title>Job Referral Form - Career Connect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 20px;
+        }
+        
+        h1, h2 {
+            color: #0066cc;
+            text-align: center;
+        }
+        
+        fieldset {
+            margin: 20px 0;
+            padding: 15px;
+            border: 2px solid #0066cc;
+        }
+        
+        legend {
+            color: #0066cc;
+            font-weight: bold;
+        }
+        
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 5px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        
+        .radio-group, .checkbox-group {
+            margin-top: 10px;
+        }
+        
+        .radio-item, .checkbox-item {
+            margin: 5px 0;
+        }
+        
+        .radio-item input, .checkbox-item input {
+            width: auto;
+            margin-right: 5px;
+        }
+        
+        .radio-item label, .checkbox-item label {
+            font-weight: normal;
+            display: inline;
+            margin: 0;
+        }
+        
+        .button-group {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        input[type="submit"], input[type="reset"] {
+            width: auto;
+            padding: 10px 20px;
+            margin: 0 10px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+        
+        input[type="submit"] {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        input[type="reset"] {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        progress {
+            width: 100%;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Heading -->
+    <h1>Job Referral Form</h1>
+    <h2>Career Connect Platform</h2>
+    
+    <!-- Main Form with action and method as specified -->
+    <form action="/serverlogic" method="post" enctype="multipart/form-data">
+            
+            <!-- Personal Information Fieldset -->
+            <fieldset>
+                <legend>Personal Information</legend>
+                
+                <label for="firstName">First Name:</label>
+                <input type="text" id="firstName" name="firstName" required autofocus 
+                       placeholder="Enter your first name" maxlength="50">
+                
+                <label for="lastName">Last Name:</label>
+                <input type="text" id="lastName" name="lastName" required 
+                       placeholder="Enter your last name" maxlength="50">
+                
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required 
+                       placeholder="Enter your email address (e.g., john@example.com)">
+                
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" required 
+                       placeholder="Enter your phone number (e.g., +1-234-567-8900)" 
+                       pattern="[+]?[0-9\s\-\(\)]{10,}">
+                
+                <label for="dateOfBirth">Date of Birth:</label>
+                <input type="date" id="dateOfBirth" name="dateOfBirth" required 
+                       min="1950-01-01" max="2006-12-31">
+                
+                <label for="portfolio">Portfolio/LinkedIn URL:</label>
+                <input type="url" id="portfolio" name="portfolio" required 
+                       placeholder="Enter your portfolio or LinkedIn URL (e.g., https://linkedin.com/in/yourname)">
+            </fieldset>
+            
+            <!-- Job Preferences Fieldset -->
+            <fieldset>
+                <legend>Job Preferences</legend>
+                
+                <label for="jobSearch">Job Title Search:</label>
+                <input type="search" id="jobSearch" name="jobSearch" required 
+                       placeholder="Search for job titles (e.g., Software Engineer, Marketing Manager)">
+                
+                <label for="expectedSalary">Expected Salary (Annual in USD):</label>
+                <input type="number" id="expectedSalary" name="expectedSalary" required 
+                       min="20000" max="500000" step="1000" 
+                       placeholder="Enter expected annual salary">
+                
+                <label for="jobType">Job Type:</label>
+                <select id="jobType" name="jobType" required>
+                    <option value="">Select job type</option>
+                    <option value="full-time">Full-time</option>
+                    <option value="part-time">Part-time</option>
+                    <option value="contract">Contract</option>
+                    <option value="internship">Internship</option>
+                    <option value="freelance">Freelance</option>
+                </select>
+                
+                <label>Experience Level:</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="entry" name="experienceLevel" value="entry" required>
+                        <label for="entry">Entry Level (0-2 years)</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="mid" name="experienceLevel" value="mid" required>
+                        <label for="mid">Mid Level (3-5 years)</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="senior" name="experienceLevel" value="senior" required>
+                        <label for="senior">Senior Level (6+ years)</label>
+                    </div>
+                </div>
+                
+                <label>Preferred Work Arrangements (Select all that apply):</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="remote" name="workArrangement" value="remote" required>
+                        <label for="remote">Remote Work</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="hybrid" name="workArrangement" value="hybrid">
+                        <label for="hybrid">Hybrid Work</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="onsite" name="workArrangement" value="onsite">
+                        <label for="onsite">On-site Work</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="travel" name="workArrangement" value="travel">
+                        <label for="travel">Willing to Travel</label>
+                    </div>
+                </div>
+            </fieldset>
+            
+            <!-- Documents and Additional Information Fieldset -->
+            <fieldset>
+                <legend>Documents and Additional Information</legend>
+                
+                <label for="resume">Upload Resume (PDF/DOC):</label>
+                <input type="file" id="resume" name="resume" required 
+                       accept=".pdf,.doc,.docx">
+                
+                <label for="coverLetter">Cover Letter:</label>
+                <textarea id="coverLetter" name="coverLetter" required 
+                          rows="6" cols="50" maxlength="1000"
+                          placeholder="Write a brief cover letter explaining why you're interested in this referral opportunity and highlight your key qualifications (max 1000 characters)">Dear Hiring Manager,
+
+I am excited to apply for this position through your referral program...</textarea>
+                
+                <label for="skills">Key Skills and Technologies:</label>
+                <textarea id="skills" name="skills" required 
+                          rows="4" cols="50" maxlength="500"
+                          placeholder="List your key skills, programming languages, frameworks, and technologies (max 500 characters)"></textarea>
+                
+                <label for="password">Create Account Password:</label>
+                <input type="password" id="password" name="password" required 
+                       minlength="8" maxlength="20"
+                       placeholder="Create a strong password (8-20 characters)"
+                       pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$">
+                
+                <!-- Progress Element showing form completion -->
+                <label for="formProgress">Application Progress:</label>
+                <progress id="formProgress" value="75" max="100">75%</progress>
+                <div>75% Complete - Almost done!</div>
+            </fieldset>
+            
+            <!-- Referral Information Fieldset -->
+            <fieldset>
+                <legend>Referral Information</legend>
+                
+                <label for="referrerName">Referrer's Full Name:</label>
+                <input type="text" id="referrerName" name="referrerName" required 
+                       placeholder="Enter the name of the person referring you" maxlength="100">
+                
+                <label for="referrerEmail">Referrer's Email:</label>
+                <input type="email" id="referrerEmail" name="referrerEmail" required 
+                       placeholder="Enter referrer's email address">
+                
+                <label for="company">Target Company:</label>
+                <select id="company" name="company" required>
+                    <option value="">Select target company</option>
+                    <option value="google">Google</option>
+                    <option value="microsoft">Microsoft</option>
+                    <option value="amazon">Amazon</option>
+                    <option value="apple">Apple</option>
+                    <option value="other">Other</option>
+                </select>
+                
+                <label for="additionalInfo">Additional Information:</label>
+                <textarea id="additionalInfo" name="additionalInfo" 
+                          rows="3" cols="50" maxlength="300"
+                          placeholder="Any additional information about the referral or specific job posting (optional, max 300 characters)"></textarea>
+            </fieldset>
+            
+            <div class="button-group">
+                <input type="submit" value="Submit Referral Application">
+                <input type="reset" value="Reset Form">
+            </div>
+        </form>
+
+</body>
+</html>
